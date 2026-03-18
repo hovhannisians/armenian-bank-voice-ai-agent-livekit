@@ -12,7 +12,7 @@ class BankSupportService:
     def __init__(self, settings: Settings):
         self.settings = settings
         self.bank_configs = load_bank_configs(settings.banks_config)
-        self.answer_service = GroundedAnswerService(settings) if settings.openai_api_key else None
+        self.answer_service = GroundedAnswerService(settings) if settings.gemini_api_key else None
 
     def answer(self, query: str) -> AnswerResult:
         if is_greeting(query):
@@ -47,7 +47,7 @@ class BankSupportService:
                 return AnswerResult(answer_hy=REFUSAL_TEXT, refused=True, reason="missing_api_key")
             snippet = chunks[0].text[:400]
             return AnswerResult(
-                answer_hy=f"OpenAI API բանալին սահմանված չէ։ Մոտակա աղբյուրի կտորը՝ {snippet}\nԱղբյուր՝ {chunks[0].url}",
+                answer_hy=f"GEMINI_API_KEY սահմանված չէ։ Մոտակա աղբյուրի կտորը՝ {snippet}\nԱղբյուր՝ {chunks[0].url}",
                 refused=False,
                 reason="preview_only",
                 topic=topic,
@@ -56,4 +56,3 @@ class BankSupportService:
             )
 
         return self.answer_service.answer_from_chunks(query, chunks, topic=topic, banks=banks)
-

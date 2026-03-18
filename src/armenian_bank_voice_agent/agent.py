@@ -3,7 +3,7 @@ from __future__ import annotations
 from dotenv import load_dotenv
 from livekit import agents
 from livekit.agents import Agent, AgentSession, AgentServer, JobContext, RunContext, function_tool
-from livekit.plugins import openai, silero
+from livekit.plugins import google, silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
 from .service import BankSupportService
@@ -38,11 +38,11 @@ server = AgentServer()
 async def entrypoint(ctx: JobContext) -> None:
     service = BankSupportService(settings)
     session = AgentSession(
-        stt=openai.STT(model=settings.openai_stt_model),
-        llm=f"openai/{settings.openai_answer_model}",
-        tts=openai.TTS(
-            model=settings.openai_tts_model,
-            voice=settings.openai_tts_voice,
+        stt=google.STT(model=settings.google_stt_model),
+        llm=google.LLM(model=settings.gemini_answer_model),
+        tts=google.beta.GeminiTTS(
+            model=settings.gemini_tts_model,
+            voice_name=settings.gemini_tts_voice,
             instructions="Խոսի՛ր բնական, քաղաքավարի և հստակ հայերենով։",
         ),
         vad=silero.VAD.load(),
@@ -63,4 +63,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-

@@ -27,18 +27,18 @@ The system is split into four layers:
 
 ## Why These Model Choices
 
-I used OpenAI models because they fit the latency/cost target and integrate directly with LiveKit’s OpenAI plugins:
+I switched the runtime to Gemini and Google AI because LiveKit has first-party Google plugin support across the voice stack:
 
-- STT: `gpt-4o-transcribe`
-  Good streaming transcription quality and straightforward LiveKit integration for Armenian voice input.
-- LLM: `gpt-4.1-nano`
-  Chosen for low cost and low latency in a tightly scoped retrieval-grounded workflow. The model is not expected to reason from broad world knowledge; it only reformulates retrieved bank facts into concise Armenian answers.
-- TTS: `gpt-4o-mini-tts`
-  Low-latency TTS with controllable style instructions and direct LiveKit plugin support.
+- STT: Google `chirp`
+  Supported by the LiveKit Google plugin and suitable for multilingual speech recognition.
+- LLM: `gemini-2.5-flash`
+  Fast enough for retrieval-grounded answers and simple to control with strict system instructions.
+- TTS: `gemini-2.5-flash-preview-tts`
+  Supported by LiveKit’s Gemini TTS integration and configurable with speaking-style instructions.
 
 I did not hard-wire the entire scraped corpus into the system prompt on every turn. That approach scales poorly, increases prompt noise, makes updates expensive, and weakens source control. Retrieval keeps the prompt small and auditable while still enforcing strict grounding.
 
-I also did not include unsupported benchmark claims comparing `gpt-4.1-nano` to unrelated fine-tuned models. The README only makes claims that are directly justified by the implementation goals here: cost, latency, integration simplicity, and bounded-domain grounding.
+I also did not include unsupported benchmark claims comparing one vendor model to unrelated fine-tuned models. The README only makes claims that are directly justified by the implementation goals here: integration simplicity, bounded-domain grounding, and low operational complexity.
 
 ## Repository Layout
 
@@ -67,7 +67,7 @@ I also did not include unsupported benchmark claims comparing `gpt-4.1-nano` to 
 
 - Docker
 - Python 3.11
-- OpenAI API key
+- Gemini API key
 
 ### 2. Install Python dependencies
 
@@ -85,7 +85,7 @@ python -m playwright install chromium
 cp .env.example .env
 ```
 
-Fill in `OPENAI_API_KEY`. The default LiveKit values are already configured for local development:
+Fill in `GEMINI_API_KEY`. The default LiveKit values are already configured for local development:
 
 - `LIVEKIT_URL=ws://localhost:7880`
 - `LIVEKIT_API_KEY=devkey`
@@ -162,4 +162,4 @@ pytest
 
 ## GitHub Repository
 
-This workspace contains the full project code, but I have not published it from this environment. If you want a public or private GitHub repository link, push this directory to GitHub and invite `HaykTarkhanyan` if you choose a private repository.
+Repository: https://github.com/hovhannisians/armenian-bank-voice-ai-agent-livekit
