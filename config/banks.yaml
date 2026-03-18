@@ -1,0 +1,77 @@
+banks:
+  - slug: mellat
+    display_name: Mellat Bank
+    country: Armenia
+    domain: mellatbank.am
+    bank_aliases:
+      - mellat
+      - mellat bank
+      - մելլաթ
+      - մելլաթ բանկ
+    sources:
+      - topic: credits
+        url: https://mellatbank.am/hy/loans_individual
+        title: Mellat loans for individuals
+        language: hy
+        render_js: true
+      - topic: deposits
+        url: https://mellatbank.am/hy/Deposits
+        title: Mellat deposits
+        language: hy
+        render_js: true
+      - topic: branch_locations
+        url: https://mellatbank.am
+        title: Mellat home and contact information
+        language: hy
+        render_js: true
+  - slug: acba
+    display_name: ACBA Bank
+    country: Armenia
+    domain: acba.am
+    bank_aliases:
+      - acba
+      - acba bank
+      - ակբա
+      - ակբա բանկ
+    sources:
+      - topic: credits
+        url: https://www.acba.am/hy/individuals/loans
+        title: ACBA individual loans
+        language: hy
+        render_js: false
+      - topic: deposits
+        url: https://www.acba.am/hy/individuals/save-and-invest/deposits
+        title: ACBA individual deposits
+        language: hy
+        render_js: false
+      - topic: branch_locations
+        url: https://www.acba.am/hy/about-bank/Branches-and-ATMs
+        title: ACBA branches and ATMs
+        language: hy
+        render_js: false
+  - slug: idbank
+    display_name: IDBank
+    country: Armenia
+    domain: idbank.am
+    bank_aliases:
+      - idbank
+      - id bank
+      - այդի բանկ
+      - id բանկ
+    sources:
+      - topic: credits
+        url: https://idbank.am/credits/
+        title: IDBank credits
+        language: en
+        render_js: false
+      - topic: deposits
+        url: https://idbank.am/deposits/
+        title: IDBank deposits
+        language: en
+        render_js: false
+      - topic: branch_locations
+        url: https://idbank.am/information/about/branches-and-atms/branches/
+        title: IDBank branches
+        language: en
+        render_js: false
+

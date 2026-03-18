@@ -1,0 +1,3 @@
+[console_scripts]
+bank-agent = armenian_bank_voice_agent.cli:main
+bank-agent-worker = armenian_bank_voice_agent.agent:run
